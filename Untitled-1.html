@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Georgia', serif;
+            color: white;
+            background-color: #111;
+            overflow: hidden; /* Prevent scrolling until opened */
+        }
+
+        /* 1. ENTRY OVERLAY STYLING */
+        #entry-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1.5s ease;
+        }
+
+        #entry-btn {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 15px 30px;
+            font-family: 'Georgia', serif;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.5s;
+            letter-spacing: 2px;
+        }
+
+        #entry-btn:hover {
+            background: white;
+            color: black;
+            box-shadow: 0 0 20px rgba(255,255,255,0.4);
+        }
+
+        /* 2. STORY SECTIONS STYLING */
+        .parallax-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 30px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s ease-out;
+        }
+
+        .content.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* Section Backgrounds */
+        .bg-1 { background-image: url('https://picsum.photos/id/1015/1920/1080'); }
+        .bg-2 { background-image: url('https://picsum.photos/id/1016/1920/1080'); }
+        .bg-3 { background-image: url('https://picsum.photos/id/1018/1920/1080'); }
+        .bg-4 { background-image: url('https://picsum.photos/id/1019/1920/1080'); }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translate(-50%, 0);}
+            40% {transform: translate(-50%, -10px);}
+        }
+
+        #music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="entry-overlay">
+        <p style="margin-bottom: 20px; letter-spacing: 4px; font-size: 0.9rem;">A MESSAGE FOR YOU</p>
+        <button id="entry-btn">Open Story</button>
+    </div>
+
+    <div id="music-control">Mute 🔊</div>
+    <audio id="bg-music" loop>
+        <source src="Bruno Major - The Most Beautiful Thing (Lyric & Chord Video).mp3" type="audio/mpeg">
+    </audio>
+
+    <section class="parallax-section bg-1">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>Hi there little miss</h1>
+            <p>I know that this is strange, but bear with me for a sec</p>
+        </div>
+        <div class="scroll-down">SCROLL DOWN</div>
+    </section>
+
+    <section class="parallax-section bg-2">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>The Thing is...</h1>
+            <p>I've thinking about this for some time now and I didn’t know how to say this to you in person because I’m not really used to these things. To be honest, I’ve wanted to pursue you for some time now. I only denied it when Sir Erben was teasing us, kasi I didn’t want to add any awkwardness to the situation we were in back then wahahahaha.</p>
+        </div>
+    </section>
+
+    <section class="parallax-section bg-3">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>BUT!</h1>
+            <p>The truth is, I really admire the way you smile, way ng pakikisama mo saakin, i really didn't expect for you to be that kind, ang gaan mo kasama. Every time we're together, I realize more and more that I don't just want to be someone on the sidelines. I want to be the person who makes you smile like that too.</p>
+        </div>
+    </section>
+
+    <section class="parallax-section bg-4">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>So...</h1>
+            <p>I'm asking for a chance to court you and prove myself. I’d love the opportunity to know you more. No pressure to give an answer right away ha. I just wanted to be honest with you because you deserve to know how I truly feel. Whether you’re open to it or not, I value what we have now:></p>
+        </div>
+    </section>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const entryBtn = document.getElementById('entry-btn');
+        const entryOverlay = document.getElementById('entry-overlay');
+        const musicControl = document.getElementById('music-control');
+
+        // Logic to Start the Experience
+        entryBtn.addEventListener('click', () => {
+            // Play Music
+            music.play();
+            
+            // Hide Overlay
+            entryOverlay.style.opacity = '0';
+            setTimeout(() => {
+                entryOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Enable scrolling
+            }, 1500);
+        });
+
+        // Toggle Music manually
+        musicControl.addEventListener('click', () => {
+            if (music.paused) {
+                music.play();
+                musicControl.innerText = "Mute 🔊";
+            } else {
+                music.pause();
+                musicControl.innerText = "Play 🎵";
+            }
+        });
+
+        // Intersection Observer for the reveals
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelector('.content').classList.add('reveal');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.parallax-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
